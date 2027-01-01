@@ -164,7 +164,6 @@
             padding: 9px 18px; border-radius: 999px; font-size: 0.98rem; cursor: pointer;
         }
 
-        /* Modals & Drawer */
         .overlay {
             display: none; position: fixed; inset: 0; background: rgba(20, 22, 21, 0.65);
             z-index: 400; justify-content: center; align-items: center; padding: 14px;
@@ -207,7 +206,6 @@
             background: #fff; color: var(--muted); font-size: 0.98rem; cursor: pointer;
         }
 
-        /* Drawer السلة */
         .drawer-overlay {
             display: none; position: fixed; inset: 0; background: rgba(20, 22, 21, 0.55);
             z-index: 450; justify-content: flex-start;
@@ -234,7 +232,6 @@
         .type-btn:disabled { opacity: 0.55; cursor: not-allowed; }
         .disabled-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
 
-        /* Checkout Modal */
         .checkout-card {
             background: var(--bg); border: 2px solid var(--cedar); border-radius: 20px;
             width: 100%; max-width: 860px; padding: 18px; max-height: 94vh; overflow-y: auto;
@@ -254,11 +251,13 @@
             padding: 9px 12px; border-radius: 10px; background: var(--cedar-tint);
             border: 1.5px solid #b8dec6; color: var(--cedar-dark); direction: ltr;
         }
+        .loc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
         .loc-btn {
             background: var(--ink); color: #fff; border: none; padding: 8px 16px;
-            border-radius: 10px; cursor: pointer; font-size: 0.95rem; margin-bottom: 8px;
+            border-radius: 10px; cursor: pointer; font-size: 0.95rem;
         }
         .loc-btn:hover { background: var(--cedar); }
+        .loc-btn.secondary { background: var(--cedar-tint); color: var(--cedar-dark); border: 1.5px solid #b8dec6; }
         .alert-warn {
             background: var(--danger-bg); border: 1px solid #fecaca; color: var(--accent-red);
             padding: 9px 12px; border-radius: 10px; font-size: 0.92rem; margin-top: 8px;
@@ -411,7 +410,7 @@
         </div>
     </div>
 
-    <!-- 3. إتمام الطلب + تحديد الموقع + قفل التأكيد -->
+    <!-- 3. إتمام الطلب + تحديد الموقع الدقيق + واتساب 07715783244 -->
     <div class="overlay" id="checkout-modal" onclick="if(event.target===this)closeCheckout()">
         <div class="checkout-card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -446,12 +445,15 @@
 
                         <div id="co-delivery-section">
                             <div class="form-group">
-                                <label>عنوان التوصيل *</label>
-                                <input type="text" id="co-address" placeholder="أقرب نقطة دالة، المنطقة، الشارع" oninput="validateCheckout()">
+                                <label>تفاصيل إضافية للعنوان (اختياري بعد اللوكيشن)</label>
+                                <input type="text" id="co-address" placeholder="رقم الدار، الطابق، أقرب نقطة دالة" oninput="validateCheckout()">
                             </div>
-                            <div style="font-size:1rem;color:var(--cedar-dark);margin-bottom:6px;">حدد موقع التوصيل</div>
-                            <button type="button" class="loc-btn" onclick="detectLocation()">📍 موقعي الحالي</button>
-                            <div id="loc-status" class="alert-warn">لم يتم تحديد موقع التوصيل بعد. حدد موقعك أو اكتب العنوان بوضوح.</div>
+                            <div style="font-size:1rem;color:var(--cedar-dark);margin-bottom:6px;">تحديد موقعك الحالي بالضبط (GPS) *</div>
+                            <div class="loc-actions">
+                                <button type="button" class="loc-btn" onclick="detectLocation(true)">📍 السماح وتحديد موقعي الآن</button>
+                                <button type="button" class="loc-btn secondary" id="open-map-btn" style="display:none;" onclick="openDetectedMap()">🗺️ فتح على الخريطة</button>
+                            </div>
+                            <div id="loc-status" class="alert-warn">بانتظار السماح بالوصول إلى موقعك الحالي...</div>
                         </div>
 
                         <div class="form-group" style="margin-top:10px;">
@@ -469,8 +471,8 @@
                             <span>الإجمالي</span>
                             <span id="co-total">0 د.ع</span>
                         </div>
-                        <div id="co-validation-msg" class="alert-warn">أدخل الاسم ورقم الهاتف والعنوان أو حدد موقعك لتفعيل تأكيد الطلب.</div>
-                        <button type="button" class="submit-order-btn" id="co-submit-btn" disabled onclick="submitOrderWhatsApp()">تأكيد الطلب (واتساب)</button>
+                        <div id="co-validation-msg" class="alert-warn">أدخل الاسم ورقم الهاتف واسمح بتحديد موقعك للتفعيل.</div>
+                        <button type="button" class="submit-order-btn" id="co-submit-btn" disabled onclick="submitOrderWhatsApp()">تأكيد وإرسال الطلب + الموقع (واتساب)</button>
                         <button type="button" class="cancel-btn" style="margin-top:8px;" onclick="copyCheckoutOrder()">نسخ تفاصيل الطلب</button>
                     </div>
                 </div>
@@ -479,8 +481,8 @@
     </div>
 
     <script>
-        const whatsappNumber = "9647700000000";
-        const pickupAvailable = false; // اجعلها true إذا أردت تفعيل الاستلام من الفرع
+        const whatsappNumber = "9647715783244";
+        const pickupAvailable = false;
 
         const menuData = {
             falafel: [
@@ -536,12 +538,13 @@
         };
 
         const allItems = Object.values(menuData).flat();
-        let cart = JSON.parse(localStorage.getItem('fl_lebanon_cart_v3')) || [];
+        let cart = JSON.parse(localStorage.getItem('fl_lebanon_cart_v4')) || [];
         let orderType = 'توصيل';
         let currentTab = 'falafel';
         let activeModalItem = null;
         let modalQty = 1;
         let locationCoords = null;
+        let autoLocationAsked = false;
 
         function createCardHTML(item) {
             return `
@@ -605,11 +608,7 @@
         }
 
         function closeItemModal() { document.getElementById('item-modal').classList.remove('active'); }
-
-        function changeModalQty(delta) {
-            modalQty = Math.max(1, modalQty + delta);
-            updateModalQtyUI();
-        }
+        function changeModalQty(delta) { modalQty = Math.max(1, modalQty + delta); updateModalQtyUI(); }
 
         function updateModalQtyUI() {
             document.getElementById('im-qty').innerText = modalQty;
@@ -633,7 +632,7 @@
             setTimeout(() => t.classList.remove('show'), 1500);
         }
 
-        function saveCart() { localStorage.setItem('fl_lebanon_cart_v3', JSON.stringify(cart)); }
+        function saveCart() { localStorage.setItem('fl_lebanon_cart_v4', JSON.stringify(cart)); }
 
         function changeQty(id, delta) {
             const it = cart.find(i => i.id === id);
@@ -649,6 +648,10 @@
             ['btn-delivery', 'co-delivery'].forEach(id => document.getElementById(id).classList.toggle('active', type === 'توصيل'));
             ['btn-pickup', 'co-pickup'].forEach(id => document.getElementById(id).classList.toggle('active', type === 'استلام'));
             document.getElementById('co-delivery-section').style.display = (type === 'توصيل') ? 'block' : 'none';
+            if (type === 'توصيل' && !locationCoords && !autoLocationAsked) {
+                autoLocationAsked = true;
+                detectLocation(false);
+            }
             validateCheckout();
         }
 
@@ -690,37 +693,63 @@
 
         function openDrawer() { updateCartUI(); document.getElementById('cart-drawer').classList.add('active'); }
         function closeDrawer() { document.getElementById('cart-drawer').classList.remove('active'); }
-        function openCheckout() { closeDrawer(); updateCartUI(); document.getElementById('checkout-modal').classList.add('active'); }
+
+        function openCheckout() {
+            closeDrawer();
+            updateCartUI();
+            document.getElementById('checkout-modal').classList.add('active');
+            if (orderType === 'توصيل' && !locationCoords && !autoLocationAsked) {
+                autoLocationAsked = true;
+                detectLocation(false);
+            }
+        }
+
         function closeCheckout() { document.getElementById('checkout-modal').classList.remove('active'); }
 
-        function detectLocation() {
+        function detectLocation(showAlerts = true) {
             const st = document.getElementById('loc-status');
+            const mapBtn = document.getElementById('open-map-btn');
             if (!navigator.geolocation) {
                 st.className = 'alert-warn';
-                st.innerText = 'المتصفح لا يدعم تحديد الموقع، اكتب العنوان التفصيلي.';
+                st.innerText = 'المتصفح لا يدعم تحديد الموقع التلقائي.';
                 return;
             }
             st.className = 'alert-warn';
-            st.innerText = 'جاري تحديد موقعك الحالي...';
+            st.innerText = 'جاري تحديد موقعك بدقة عالية... يرجى الضغط على "سماح".';
             navigator.geolocation.getCurrentPosition(
                 (pos) => {
-                    locationCoords = { lat: pos.coords.latitude.toFixed(6), lng: pos.coords.longitude.toFixed(6) };
+                    locationCoords = {
+                        lat: pos.coords.latitude.toFixed(6),
+                        lng: pos.coords.longitude.toFixed(6),
+                        accuracy: Math.round(pos.coords.accuracy)
+                    };
                     st.className = 'alert-ok';
-                    st.innerHTML = `✅ تم تحديد موقعك: <a href="https://maps.google.com/?q=${locationCoords.lat},${locationCoords.lng}" target="_blank">فتح على الخريطة</a>`;
+                    st.innerHTML = `✅ تم تحديد موقعك بالضبط (دقة ±${locationCoords.accuracy} م): ${locationCoords.lat}, ${locationCoords.lng}`;
+                    mapBtn.style.display = 'inline-block';
+                    validateCheckout();
+                    if (showAlerts) showToast("تم التقاط اللوكيشن بنجاح ✅");
+                },
+                (err) => {
+                    locationCoords = null;
+                    mapBtn.style.display = 'none';
+                    st.className = 'alert-warn';
+                    st.innerText = err.code === 1
+                        ? 'تم رفض صلاحية الموقع. افتح إعدادات المتصفح واسمح بالوصول للموقع ثم اضغط "السماح وتحديد موقعي الآن".'
+                        : 'تعذر التقاط الإشارة حالياً. جرّب مرة ثانية في مكان مفتوح.';
                     validateCheckout();
                 },
-                () => {
-                    st.className = 'alert-warn';
-                    st.innerText = 'لم يُسمح بالوصول للموقع؛ اكتب العنوان التفصيلي يدوياً.';
-                    validateCheckout();
-                }
+                { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
             );
+        }
+
+        function openDetectedMap() {
+            if (!locationCoords) return;
+            window.open(`https://maps.google.com/?q=${locationCoords.lat},${locationCoords.lng}`, '_blank');
         }
 
         function validateCheckout() {
             const name = document.getElementById('co-name').value.trim();
             const phone = document.getElementById('co-phone').value.trim();
-            const addr = document.getElementById('co-address').value.trim();
             const msgEl = document.getElementById('co-validation-msg');
             const btn = document.getElementById('co-submit-btn');
 
@@ -729,14 +758,14 @@
             if (!cart.length) reason = "أضف صنفاً واحداً على الأقل.";
             else if (name.length < 2) reason = "اكتب الاسم الكامل.";
             else if (phone.length < 8) reason = "اكتب رقم الهاتف بشكل صحيح.";
-            else if (orderType === 'توصيل' && !addr && !locationCoords) {
+            else if (orderType === 'توصيل' && !locationCoords) {
                 ok = false;
-                reason = "حدد موقع التوصيل أو اكتب العنوان لتفعيل تأكيد الطلب.";
+                reason = "لازم تسمح بالوصول وتحديد موقعك (GPS) حتى يتفعل تأكيد الطلب.";
             }
 
             btn.disabled = !ok;
             msgEl.className = ok ? 'alert-ok' : 'alert-warn';
-            msgEl.innerText = ok ? '✅ البيانات مكتملة، يمكنك تأكيد الطلب.' : reason;
+            msgEl.innerText = ok ? '✅ البيانات والموقع جاهزان، اضغط تأكيد وإرسال الطلب.' : reason;
             return ok;
         }
 
@@ -750,10 +779,11 @@
             let txt = `*طلب جديد - فلافل لبنان*\n*النوع:* ${orderType}\n------------------\n`;
             cart.forEach(i => txt += `• ${i.name} (x${i.qty}) = ${(i.price * i.qty).toLocaleString()} د.ع\n`);
             txt += `------------------\n*الإجمالي:* ${total.toLocaleString()} د.ع\n*الاسم:* ${name}\n*الهاتف:* +964 ${phone}\n`;
-            if (orderType === 'توصيل') {
-                if (addr) txt += `*العنوان:* ${addr}\n`;
-                if (locationCoords) txt += `*الموقع:* https://maps.google.com/?q=${locationCoords.lat},${locationCoords.lng}\n`;
+            if (orderType === 'توصيل' && locationCoords) {
+                txt += `*رابط الموقع:* https://maps.google.com/?q=${locationCoords.lat},${locationCoords.lng}\n`;
+                txt += `*الإحداثيات:* ${locationCoords.lat}, ${locationCoords.lng} (±${locationCoords.accuracy}م)\n`;
             }
+            if (addr) txt += `*تفاصيل العنوان:* ${addr}\n`;
             if (notes) txt += `*ملاحظات:* ${notes}\n`;
             return txt;
         }
@@ -766,7 +796,7 @@
 
         function copyCheckoutOrder() {
             if (!validateCheckout()) return;
-            navigator.clipboard.writeText(buildCheckoutText()).then(() => showToast("تم نسخ تفاصيل الطلب ✅"));
+            navigator.clipboard.writeText(buildCheckoutText()).then(() => showToast("تم نسخ الطلب والموقع ✅"));
         }
 
         syncPickupState();
