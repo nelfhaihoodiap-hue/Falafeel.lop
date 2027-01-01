@@ -34,6 +34,26 @@
             line-height: 1.7;
         }
 
+        /* العلامة المائية الخلفية */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url("IMG_1592.jpeg") center / 340px no-repeat;
+            opacity: 0.065;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header,
+        .search-wrap,
+        .tabs,
+        .container,
+        .cart-bar {
+            position: relative;
+            z-index: 1;
+        }
+
         .num-font,
         .price,
         .item-en,
@@ -56,23 +76,35 @@
             margin: 0 auto;
         }
 
+        .header-logo {
+            width: 112px;
+            height: 112px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--cedar);
+            margin: 0 auto 12px;
+            display: block;
+            background: #fff;
+            box-shadow: 0 8px 20px rgba(15, 92, 44, 0.16);
+        }
+
         .brand-row {
             display: inline-flex;
             align-items: center;
             gap: 12px;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .cedar-mark {
-            width: 46px;
-            height: 46px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             background: var(--cedar);
             color: #fff;
             display: grid;
             place-items: center;
             font-weight: 700;
-            font-size: 1.05rem;
+            font-size: 1rem;
             border: 2px solid var(--ink);
         }
 
@@ -123,7 +155,6 @@
             max-width: 1000px;
             margin: -22px auto 12px;
             padding: 0 16px;
-            position: relative;
             z-index: 105;
         }
 
@@ -217,7 +248,7 @@
         }
 
         .card {
-            background: var(--card);
+            background: rgba(255, 255, 255, 0.96);
             border: 1.5px solid var(--line);
             border-radius: 16px;
             padding: 16px;
@@ -519,6 +550,7 @@
 
     <header>
         <div class="header-inner">
+            <img src="IMG_1592.jpeg" alt="فلافل لبنان" class="header-logo" onerror="this.style.display='none'">
             <div class="brand-row">
                 <div class="cedar-mark">FL</div>
                 <h1>فلافل لبنان</h1>
