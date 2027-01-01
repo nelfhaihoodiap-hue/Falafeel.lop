@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فلافل لبنان | Falafel Lebanon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cedar: #15803d;
+            --cedar-dark: #0f5c2c;
+            --cedar-tint: #eef7f1;
+            --ink: #141615;
+            --muted: #4b5550;
+            --bg: #f3f5f3;
+            --card: #ffffff;
+            --line: #dce4df;
+            --accent-red: #b91c1c;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Aref Ruqaa', serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            padding-bottom: 108px;
+            line-height: 1.7;
+        }
+
+        .num-font,
+        .price,
+        .item-en,
+        .brand-en,
+        input,
+        textarea {
+            font-family: 'Aref Ruqaa', serif;
+        }
+
+        /* الهيدر */
+        header {
+            background: var(--card);
+            border-bottom: 4px solid var(--cedar);
+            padding: 28px 18px 38px;
+            text-align: center;
+        }
+
+        .header-inner {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .brand-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .cedar-mark {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--cedar);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border: 2px solid var(--ink);
+        }
+
+        header h1 {
+            font-size: clamp(2.2rem, 5vw, 3.1rem);
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .brand-en {
+            font-size: 0.95rem;
+            letter-spacing: 1.2px;
+            color: var(--cedar-dark);
+            margin-bottom: 10px;
+        }
+
+        .about-text {
+            max-width: 700px;
+            margin: 0 auto 14px;
+            font-size: 1rem;
+            color: var(--muted);
+        }
+
+        .freebies {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .free-pill {
+            background: var(--cedar-tint);
+            color: var(--cedar-dark);
+            border: 1.5px solid #b8dec6;
+            padding: 5px 16px;
+            border-radius: 999px;
+            font-size: 1.05rem;
+        }
+
+        .free-pill.red {
+            background: #fef2f2;
+            color: var(--accent-red);
+            border-color: #fecaca;
+        }
+
+        /* البحث */
+        .search-wrap {
+            max-width: 1000px;
+            margin: -22px auto 12px;
+            padding: 0 16px;
+            position: relative;
+            z-index: 105;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 999px;
+            border: 2px solid var(--cedar);
+            background: var(--card);
+            color: var(--ink);
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 8px 20px rgba(20, 22, 21, 0.08);
+        }
+
+        /* التبويبات */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            background: rgba(243, 245, 243, 0.96);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1.5px solid var(--line);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: var(--card);
+            color: var(--ink);
+            border: 1.5px solid var(--line);
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--cedar);
+            color: #fff;
+            border-color: var(--cedar);
+        }
+
+        /* المحتوى */
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--line);
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            color: var(--ink);
+            position: relative;
+            padding-right: 14px;
+        }
+
+        .section-title::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 8px;
+            bottom: 8px;
+            width: 5px;
+            border-radius: 99px;
+            background: var(--cedar);
+        }
+
+        .section-count {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1.5px solid var(--line);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 14px rgba(20, 22, 21, 0.04);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: var(--ink);
+            line-height: 1.35;
+        }
+
+        .price {
+            font-size: 1.05rem;
+            color: var(--cedar-dark);
+            background: var(--cedar-tint);
+            padding: 2px 11px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .price.free {
+            color: var(--accent-red);
+            background: #fef2f2;
+        }
+
+        .item-en {
+            font-size: 0.88rem;
+            color: #6b7570;
+            direction: ltr;
+            text-align: right;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 0.98rem;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            border-radius: 11px;
+            border: none;
+            background: var(--ink);
+            color: #fff;
+            font-size: 1.02rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--cedar);
+        }
+
+        .add-btn:disabled {
+            background: #f3f4f6;
+            color: var(--accent-red);
+            cursor: default;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: #fff;
+            border: 2px solid var(--cedar);
+            padding: 9px 20px;
+            border-radius: 999px;
+            font-size: 0.98rem;
+            z-index: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            top: 28px;
+        }
+
+        /* السلة */
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--ink);
+            color: #fff;
+            border-top: 3px solid var(--cedar);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .cart-info {
+            font-size: 1.02rem;
+        }
+
+        .cart-info span {
+            color: #86efac;
+        }
+
+        .open-cart-btn {
+            background: var(--whatsapp);
+            color: #fff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.98rem;
+            cursor: pointer;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 22, 21, 0.65);
+            z-index: 300;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card);
+            border: 2px solid var(--cedar);
+            width: 100%;
+            max-width: 510px;
+            border-radius: 20px;
+            padding: 20px;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid var(--line);
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            color: var(--cedar-dark);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1.5px solid var(--cedar);
+            background: var(--cedar-tint);
+            color: var(--cedar-dark);
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        .order-type-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .type-btn {
+            padding: 8px 6px;
+            border-radius: 10px;
+            border: 1.5px solid var(--line);
+            background: var(--bg);
+            font-size: 0.94rem;
+            cursor: pointer;
+        }
+
+        .type-btn.active {
+            background: var(--cedar);
+            color: #fff;
+            border-color: var(--cedar);
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--cedar-dark);
+            margin-bottom: 4px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1.5px solid var(--line);
+            font-size: 0.98rem;
+        }
+
+        .summary-box {
+            background: var(--cedar-tint);
+            border: 1.5px solid #bfe3c9;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.15rem;
+            color: var(--cedar-dark);
+        }
+
+        .action-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .send-wa-btn {
+            width: 100%;
+            padding: 11px;
+            border-radius: 11px;
+            border: none;
+            background: var(--whatsapp);
+            color: #fff;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 10px;
+            border-radius: 11px;
+            border: 1.5px solid var(--cedar);
+            background: #fff;
+            color: var(--cedar-dark);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .section-content {
+            display: none;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast" id="toast">تمت الإضافة إلى السلة ✅</div>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand-row">
+                <div class="cedar-mark">FL</div>
+                <h1>فلافل لبنان</h1>
+            </div>
+            <div class="brand-en">Falafel Lebanon • Since 2017</div>
+            <p class="about-text">
+                مختص بتقديم الفلافل والشاورما والبركر والمقبلات، تأسس عام 2017 ومع نمونا انتشرت وكالاتنا حول العالم لأكثر من 50 فرع، نركز على النظافة والطعم الطازج والكرنات ذات الجودة العالية.
+            </p>
+            <div class="freebies">
+                <span class="free-pill">ضيافة مجاناً</span>
+                <span class="free-pill red">الشاي ضيافة مجاناً</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="search-wrap">
+        <input type="text" class="search-input" id="search-input" placeholder="ابحث في فلافل لبنان..." oninput="handleSearch()">
+    </div>
+
+    <div class="tabs" id="tabs-bar">
+        <button class="tab-btn active" onclick="showTab('falafel', this)">الفلافل</button>
+        <button class="tab-btn" onclick="showTab('shawarma', this)">الشاورما</button>
+        <button class="tab-btn" onclick="showTab('crispy', this)">مقرمش دجاج</button>
+        <button class="tab-btn" onclick="showTab('burgers', this)">البركر</button>
+        <button class="tab-btn" onclick="showTab('oman', this)">وجبات عمّان العائلية</button>
+        <button class="tab-btn" onclick="showTab('boxes', this)">وجبات بوكس عائلي</button>
+        <button class="tab-btn" onclick="showTab('sides', this)">المقبلات والبطاطا</button>
+        <button class="tab-btn" onclick="showTab('drinks', this)">المشروبات</button>
+    </div>
+
+    <div class="container">
+        <div id="search-results-section" class="section-content">
+            <div class="section-head">
+                <h2 class="section-title">نتائج البحث</h2>
+                <span class="section-count" id="search-count"></span>
+            </div>
+            <div class="menu-grid" id="search-results-list"></div>
+        </div>
+
+        <div id="falafel" class="section-content active">
+            <div class="section-head"><h2 class="section-title">الفلافل</h2><span class="section-count">8 خيارات</span></div>
+            <div class="menu-grid" id="falafel-list"></div>
+        </div>
+
+        <div id="shawarma" class="section-content">
+            <div class="section-head"><h2 class="section-title">الشاورما</h2><span class="section-count">5 خيارات</span></div>
+            <div class="menu-grid" id="shawarma-list"></div>
+        </div>
+
+        <div id="crispy" class="section-content">
+            <div class="section-head"><h2 class="section-title">جديد فلافل لبنان - مقرمش دجاج</h2><span class="section-count">4 خيارات</span></div>
+            <div class="menu-grid" id="crispy-list"></div>
+        </div>
+
+        <div id="burgers" class="section-content">
+            <div class="section-head"><h2 class="section-title">البركر</h2><span class="section-count">4 خيارات</span></div>
+            <div class="menu-grid" id="burgers-list"></div>
+        </div>
+
+        <div id="oman" class="section-content">
+            <div class="section-head"><h2 class="section-title">وجبات عمّان العائلية</h2><span class="section-count">2 خيار</span></div>
+            <div class="menu-grid" id="oman-list"></div>
+        </div>
+
+        <div id="boxes" class="section-content">
+            <div class="section-head"><h2 class="section-title">وجبات بوكس عائلي</h2><span class="section-count">3 خيارات</span></div>
+            <div class="menu-grid" id="boxes-list"></div>
+        </div>
+
+        <div id="sides" class="section-content">
+            <div class="section-head"><h2 class="section-title">المقبلات والبطاطا</h2><span class="section-count">5 خيارات</span></div>
+            <div class="menu-grid" id="sides-list"></div>
+        </div>
+
+        <div id="drinks" class="section-content">
+            <div class="section-head"><h2 class="section-title">المشروبات</h2><span class="section-count">3 خيارات</span></div>
+            <div class="menu-grid" id="drinks-list"></div>
+        </div>
+    </div>
+
+    <div class="cart-bar">
+        <div class="cart-info">
+            السلة: <span id="cart-count">0</span> | المجموع: <span id="cart-total">0</span> د.ع
+        </div>
+        <button class="open-cart-btn" onclick="openCart()">إتمام الطلب عبر واتساب</button>
+    </div>
+
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ملخص طلبك - فلافل لبنان</h3>
+                <button class="close-btn" onclick="closeCart()">×</button>
+            </div>
+
+            <div id="cart-items-container"></div>
+
+            <div class="order-type-group">
+                <button class="type-btn active" onclick="setOrderType('توصيل', this)">توصيل</button>
+                <button class="type-btn" onclick="setOrderType('استلام', this)">استلام</button>
+                <button class="type-btn" onclick="setOrderType('داخل الفرع', this)">داخل الفرع</button>
+            </div>
+
+            <div class="form-group">
+                <label>الاسم الكامل:</label>
+                <input type="text" id="cust-name" placeholder="اكتب اسمك هنا...">
+            </div>
+
+            <div id="delivery-fields" class="form-group">
+                <label>العنوان التفصيلي:</label>
+                <input type="text" id="cust-address" placeholder="المنطقة، الشارع، أقرب نقطة دالة...">
+            </div>
+
+            <div class="form-group">
+                <label>ملاحظات (اختياري):</label>
+                <textarea id="cust-notes" rows="2" placeholder="طحينة زيادة، شطة خفيفة..."></textarea>
+            </div>
+
+            <div class="summary-box">
+                <span>الإجمالي النهائي:</span>
+                <span id="modal-total">0 د.ع</span>
+            </div>
+
+            <div class="action-btns">
+                <button class="send-wa-btn" onclick="sendToWhatsApp()">إرسال الطلب عبر واتساب</button>
+                <button class="copy-btn" onclick="copyOrderText()">نسخ تفاصيل الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const whatsappNumber = "9647700000000";
+
+        const menuData = {
+            falafel: [
+                { id: 101, name: "10 حبات فلافل", en: "falafel balls 10", desc: "10 حبات فلافل مقرمشة بالسمسم", price: 1000 },
+                { id: 102, name: "فلافل لبناني صغير", en: "Lebanese Falafel Rocket", desc: "ساندويش فلافل لبناني صغير", price: 500 },
+                { id: 103, name: "ساندويش فلافل لبناني", en: "Lebanese falafel sandwich", desc: "ساندويش فلافل لبناني كامل", price: 1000 },
+                { id: 104, name: "وجبة فلافل لبناني", en: "Lebanese falafel meal", desc: "ساندويش فلافل لبناني + حمص + مشروب غازي", price: 2500 },
+                { id: 105, name: "فلافل حجري", en: "Stone falafel", desc: "صمون حجري محشو فلافل وصلصات", price: 1000 },
+                { id: 106, name: "وجبة فلافل حجري", en: "Stone Falafel Meal", desc: "فلافل حجري + حمص + مشروب غازي + صلصات", price: 2500 },
+                { id: 107, name: "ضيافة مجاناً", en: "Free hospitality", desc: "ضيافة فلافل مجانية من فلافل لبنان", price: 0, free: true },
+                { id: 108, name: "الشاي ضيافة مجاناً", en: "Free tea", desc: "الشاي ضيافة مجانية", price: 0, free: true }
+            ],
+            shawarma: [
+                { id: 201, name: "صاروخ شاورما دجاج صغير", en: "Small chicken shawarma saj • 35 - 40 gm", desc: "35 - 40 غم", price: 1500 },
+                { id: 202, name: "صاج شاورما دجاج وسط", en: "Chicken shawarma saj • 65 - 70 gm", desc: "65 - 70 غم", price: 2500 },
+                { id: 203, name: "وجبة شاورما دجاج وسط", en: "Medium Chicken Shawarma Meal", desc: "صاج شاورما دجاج وسط + فنكر + مشروب غازي", price: 4000 },
+                { id: 204, name: "صاج شاورما دجاج أكثر", en: "More chicken shawarma saj • 75 - 80 gm", desc: "75 - 80 غم", price: 3000 },
+                { id: 205, name: "وجبة شاورما دجاج أكثر", en: "More chicken shawarma meal", desc: "صاج شاورما دجاج أكثر + فنكر + مشروب غازي", price: 4500 }
+            ],
+            crispy: [
+                { id: 301, name: "مقرمش دجاج", en: "Crispy chicken", desc: "5 قطع مقرمش دجاج + فنكر + صلصة", price: 5500 },
+                { id: 302, name: "كرات مقرمش دجاج", en: "Crispy chicken balls", desc: "8 كرات مقرمش دجاج + فنكر", price: 3000 },
+                { id: 303, name: "ساندويش مقرمش دجاج", en: "Crispy chicken sandwich", desc: "ساندويش مقرمش دجاج مع جبن وصلصة", price: 3000 },
+                { id: 304, name: "مقرمش دجاج مكس", en: "Crispy mixed chicken", desc: "3 قطع مقرمش دجاج + 5 كرات مقرمش دجاج + فنكر", price: 5500 }
+            ],
+            burgers: [
+                { id: 401, name: "جيز بركر", en: "Cheese burger", desc: "بركر لحم مع جبن", price: 5000 },
+                { id: 402, name: "وجبة جيز بركر", en: "Cheeseburger meal", desc: "جيز بركر + فنكر + مشروب غازي", price: 6500 },
+                { id: 403, name: "دبل جيز بركر", en: "Double Burger Cheese", desc: "دبل بركر لحم مع جبن", price: 7500 },
+                { id: 404, name: "وجبة دبل جيز بركر", en: "Double Cheese Double Burger Meal", desc: "دبل جيز بركر + فنكر + مشروب غازي", price: 9000 }
+            ],
+            oman: [
+                { id: 501, name: "وجبة عمّان مشكل عائلي", en: "Family Mixed Oman Meal", desc: "12 قطعة صاج دجاج + 12 قطعة صاج فلافل + 10 حبات فلافل + 500 غم فنكر + صلصات + 4 قطع محمرة", price: 10000 },
+                { id: 502, name: "وجبة عمّان شاورما دجاج عائلي", en: "Oman Chicken Shawarma Meal", desc: "24 قطعة صاج دجاج + 4 قطع محمرة + 600 غم فنكر + صلصات", price: 15000 }
+            ],
+            boxes: [
+                { id: 601, name: "بوكس الفلافل العائلي", en: "Family Falafel Box", desc: "20 حبة فلافل + خضروات + فنكر + صلصات", price: 6000 },
+                { id: 602, name: "بوكس عائلي مع مقرمش", en: "Family Box with Crispy", desc: "بركر + صاج شاورما + 20 حبة فلافل + مقرمش دجاج + فنكر + صلصات", price: 14000 },
+                { id: 603, name: "بوكس عائلي مع ريزو", en: "Family Box with Rizzo", desc: "صاج شاورما + بركر + ريزو + 20 حبة فلافل + فنكر + صلصات", price: 13000 }
+            ],
+            sides: [
+                { id: 701, name: "حمص بالطحينة", en: "Hummus with tahini", desc: "حمص بالطحينة", price: 1500 },
+                { id: 702, name: "بطاطا فنكر بالجبن", en: "Potato fries with cheese", desc: "بطاطا فنكر بالجبن", price: 2000 },
+                { id: 703, name: "بطاطا متبل", en: "Seasoned potatoes", desc: "بطاطا متبل", price: 1500 },
+                { id: 704, name: "ساندويش بطاطا", en: "Potato sandwich", desc: "ساندويش بطاطا", price: 1000 },
+                { id: 705, name: "بطاطا فنكر بالجبن عائلي", en: "Family style potato fries with cheese", desc: "بطاطا فنكر بالجبن حجم عائلي", price: 3000 }
+            ],
+            drinks: [
+                { id: 801, name: "لبن", en: "Laban", desc: "لبن بارد", price: 500 },
+                { id: 802, name: "مشروب غازي", en: "Soft drink", desc: "مشروب غازي بارد", price: 500 },
+                { id: 803, name: "ماء", en: "Water", desc: "ماء شرب", price: 250 }
+            ]
+        };
+
+        let cart = JSON.parse(localStorage.getItem('fl_lebanon_cart')) || [];
+        let orderType = 'توصيل';
+        let currentTab = 'falafel';
+
+        function createCardHTML(item) {
+            return `
+                <div class="card">
+                    <div>
+                        <div class="card-top">
+                            <h3>${item.name}</h3>
+                            <span class="price ${item.free ? 'free' : ''}">${item.free ? 'مجاناً' : item.price.toLocaleString() + ' د.ع'}</span>
+                        </div>
+                        <div class="item-en">${item.en}</div>
+                        <p>${item.desc}</p>
+                    </div>
+                    ${item.free
+                        ? `<button class="add-btn" disabled>ضيافة مجاناً</button>`
+                        : `<button class="add-btn" onclick="addToCart(${item.id}, '${item.name}', ${item.price})">+ إضافة للطلب</button>`
+                    }
+                </div>
+            `;
+        }
+
+        function renderMenu() {
+            for (const category in menuData) {
+                const el = document.getElementById(`${category}-list`);
+                if (el) el.innerHTML = menuData[category].map(createCardHTML).join('');
+            }
+        }
+
+        function handleSearch() {
+            const q = document.getElementById('search-input').value.trim().toLowerCase();
+            const searchSec = document.getElementById('search-results-section');
+            const searchList = document.getElementById('search-results-list');
+            const searchCount = document.getElementById('search-count');
+            const tabsBar = document.getElementById('tabs-bar');
+
+            if (!q) {
+                searchSec.classList.remove('active');
+                tabsBar.style.display = 'flex';
+                document.getElementById(currentTab).classList.add('active');
+                return;
+            }
+
+            document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
+            tabsBar.style.display = 'none';
+            searchSec.classList.add('active');
+
+            const filtered = Object.values(menuData).flat().filter(i =>
+                i.name.toLowerCase().includes(q) || i.en.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q)
+            );
+            searchCount.innerText = `${filtered.length} نتيجة`;
+            searchList.innerHTML = filtered.length
+                ? filtered.map(createCardHTML).join('')
+                : '<p style="text-align:center;color:#4b5550;grid-column:1/-1;padding:20px;">ما لگينا صنف بهذا الاسم.</p>';
+        }
+
+        function showTab(tabId, btn) {
+            currentTab = tabId;
+            document.querySelectorAll('.section-content').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1400);
+        }
+
+        function saveCart() {
+            localStorage.setItem('fl_lebanon_cart', JSON.stringify(cart));
+        }
+
+        function addToCart(id, name, price) {
+            const existing = cart.find(i => i.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ id, name, price, qty: 1 });
+            saveCart();
+            updateCartUI();
+            showToast(`تمت إضافة "${name}" ✅`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            saveCart();
+            updateCartUI();
+            renderCartItems();
+        }
+
+        function setOrderType(type, el) {
+            orderType = type;
+            document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('delivery-fields').style.display = (type === 'توصيل') ? 'block' : 'none';
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            document.getElementById('cart-count').innerText = count;
+            document.getElementById('cart-total').innerText = total.toLocaleString();
+            document.getElementById('modal-total').innerText = total.toLocaleString() + " د.ع";
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-container');
+            if (!cart.length) {
+                container.innerHTML = '<p style="text-align:center;color:#4b5550;padding:16px 0;">السلة فارغة.</p>';
+                return;
+            }
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small style="color:#4b5550;">${item.price.toLocaleString()} د.ع</small>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCart() {
+            renderCartItems();
+            updateCartUI();
+            document.getElementById('cart-modal').classList.add('active');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.remove('active');
+        }
+
+        function buildOrderMessage() {
+            if (!cart.length) return alert("أضف صنفاً واحداً على الأقل."), null;
+            const name = document.getElementById('cust-name').value.trim();
+            if (!name) return alert("اكتب الاسم الكامل."), null;
+            let addressLine = "";
+            if (orderType === 'توصيل') {
+                const addr = document.getElementById('cust-address').value.trim();
+                if (!addr) return alert("اكتب العنوان التفصيلي."), null;
+                addressLine = `*العنوان:* ${addr}\n`;
+            }
+            const notes = document.getElementById('cust-notes').value.trim();
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            let msg = `*طلب جديد - فلافل لبنان*\n*النوع:* ${orderType}\n------------------\n`;
+            cart.forEach(i => msg += `• ${i.name} (×${i.qty}) = ${(i.price * i.qty).toLocaleString()} د.ع\n`);
+            msg += `------------------\n*الإجمالي:* ${total.toLocaleString()} د.ع\n*الاسم:* ${name}\n${addressLine}`;
+            if (notes) msg += `*ملاحظات:* ${notes}\n`;
+            return msg;
+        }
+
+        function sendToWhatsApp() {
+            const msg = buildOrderMessage();
+            if (!msg) return;
+            window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function copyOrderText() {
+            const msg = buildOrderMessage();
+            if (!msg) return;
+            navigator.clipboard.writeText(msg).then(() => showToast("تم نسخ الطلب ✅"));
+        }
+
+        renderMenu();
+        updateCartUI();
+    </script>
+</body>
+</html>
